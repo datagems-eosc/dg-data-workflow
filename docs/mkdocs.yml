@@ -18,6 +18,7 @@ nav:
     - Recommender Registration: workflow-dataset-recommender.md
     - Dataset Linking Report: workflow-dataset-linking-report.md
     - Dataset Metadata Update: workflow-dataset-metadata-update.md
+    - Dataset Packaging Metadata Update: workflow-dataset-packaging-metadata-update.md
     - Streaming Interval Profiling: workflow-streaming-interval-profiling.md
     - Weather Observations Ingestion: workflow-weather-ingestion.md
   - Setup & Monitoring:

@@ -39,6 +39,7 @@ Conventions:
 | DATASET_RECOMMENDATION_REGISTERING | workflows/dataset_recommendation_registering.py | Gateway | Dataset Recommender |
 | DATASET_LINKING_REPORT | workflows/dataset_linking_report.py | Gateway | Dataset Linking |
 | DATASET_METADATA_UPDATE | workflows/dataset_metadata_update.py | Gateway | Data Model Management (fetch dataset AP, merge dataset node properties, PUT) |
+| DATASET_PACKAGING_METADATA_UPDATE | workflows/dataset_packaging_metadata_update.py | Gateway | Dataset Packaging (metadata update) |
 | STREAMING_INTERVAL_PROFILING | workflows/streaming_interval_profiling.py | every 60 min | Streaming Interval Profiler, Data Model Management |
 | GEO_INGEST | workflows/store_weather.py | every 10 min | NOA geo API, TimescaleDB (`timescale_db` connection) |
 | BUSYBOX | workflows/busy_box.py | manual | helper that sleeps |

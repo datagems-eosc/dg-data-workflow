@@ -16,6 +16,7 @@ class GatewayConfig:
                 self.dataset_linking_report_complete = data["dataset_linking_report_complete"]
                 # Optional so existing deployments keep working until the key is added to the variable.
                 self.metadata_update_step_complete = data.get("metadata_update_step_complete")
+                self.packaging_metadata_update_step_complete = data.get("packaging_metadata_update_step_complete")
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")
