@@ -12,6 +12,7 @@ The Data Workflow Orchestrator hosts the data management workflows of the DataGE
 | [Dataset Packaging](workflow-dataset-packaging.md) | `DATASET_PACKAGING` | Platform | Asks the Dataset Packaging service to package a dataset. |
 | [Recommender Registration](workflow-dataset-recommender.md) | `DATASET_RECOMMENDATION_REGISTERING` | Platform | Registers a dataset with the Dataset Recommender service. |
 | [Cross-Dataset Discovery Indexing](workflow-cross-dataset-discovery.md) | `CDD_INGEST` | Platform | Indexes a profiled dataset in the Cross-Dataset Discovery service so it can be found through discovery queries. |
+| [Dataset Metadata Update](workflow-dataset-metadata-update.md) | `DATASET_METADATA_UPDATE` | Platform | Applies edits to the descriptive metadata of a registered dataset. |
 | [Streaming Interval Profiling](workflow-streaming-interval-profiling.md) | `STREAMING_INTERVAL_PROFILING` | Schedule | Keeps the metadata of a continuously updated dataset in sync with its latest data interval. |
 | [Weather Observations Ingestion](workflow-weather-ingestion.md) | `GEO_INGEST` | Schedule | Collects weather station observations for use-case datasets. |
 
