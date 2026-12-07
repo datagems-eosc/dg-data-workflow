@@ -14,6 +14,9 @@ The Data Workflow Orchestrator hosts the data management workflows of the DataGE
 | [Cross-Dataset Discovery Indexing](workflow-cross-dataset-discovery.md) | `CDD_INGEST` | Platform | Indexes a profiled dataset in the Cross-Dataset Discovery service so it can be found through discovery queries. |
 | [Dataset Metadata Update](workflow-dataset-metadata-update.md) | `DATASET_METADATA_UPDATE` | Platform | Applies edits to the descriptive metadata of a registered dataset. |
 | [Dataset Packaging Metadata Update](workflow-dataset-packaging-metadata-update.md) | `DATASET_PACKAGING_METADATA_UPDATE` | Platform | Passes edits to a dataset's descriptive metadata on to the Dataset Packaging service. |
+| [Cross-Dataset Discovery Metadata Update](workflow-cdd-metadata-update.md) | `CDD_METADATA_UPDATE` | Platform | Updates a dataset's discovery profile and re-indexes it after its metadata was edited. |
+| [Recommender Metadata Update](workflow-dataset-recommender-metadata-update.md) | `DATASET_RECOMMENDATION_METADATA_UPDATE` | Platform | Refreshes a dataset in the Dataset Recommender after its metadata was edited. |
+| [Dataset Linking Metadata Update](workflow-dataset-linking-metadata-update.md) | `DATASET_LINKING_METADATA_UPDATE` | Platform | Brings the Dataset Linking service's data for a dataset in line with its edited metadata. |
 | [Streaming Interval Profiling](workflow-streaming-interval-profiling.md) | `STREAMING_INTERVAL_PROFILING` | Schedule | Keeps the metadata of a continuously updated dataset in sync with its latest data interval. |
 | [Weather Observations Ingestion](workflow-weather-ingestion.md) | `GEO_INGEST` | Schedule | Collects weather station observations for use-case datasets. |
 

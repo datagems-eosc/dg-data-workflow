@@ -13,6 +13,7 @@ class ProfilerConfig:
                 self.cleanup = data["cleanup"]
                 self.poke_interval = data["poke_interval"]
                 self.fetch_cdd_profile = data["fetch_cdd_profile"]
+                self.update_metadata = data["update_metadata"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")

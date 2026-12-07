@@ -11,12 +11,14 @@ class DatasetLinkingConfig:
                 self.start_refine = data["start_refine"]
                 self.job_status = data["job_status"]
                 self.job_result = data["job_result"]
+                self.update_metadata = data["update_metadata"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")
             self.scope = data.get("scope")
             self.report_poke_interval = data.get("report_poke_interval")
             self.refine_poke_interval = data.get("refine_poke_interval")
+            self.metadata_update_poke_interval = data.get("metadata_update_poke_interval", self.report_poke_interval)
             self.endpoints = self.EndpointsConfig(data.get("endpoints"))
 
     def __init__(self):

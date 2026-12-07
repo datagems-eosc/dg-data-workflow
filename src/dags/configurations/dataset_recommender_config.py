@@ -9,6 +9,7 @@ class DatasetRecommenderConfig:
             def __init__(self, data: dict):
                 self.add = data["add"]
                 self.status = data["status"]
+                self.update_metadata = data["update_metadata"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")

@@ -9,6 +9,7 @@ class DatasetDiscoveryConfig:
             def __init__(self, data: dict):
                 self.insert = data["insert"]
                 self.status = data["status"]
+                self.update_metadata = data["update_metadata"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")

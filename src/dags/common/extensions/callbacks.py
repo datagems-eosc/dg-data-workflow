@@ -153,11 +153,10 @@ def on_success_dataset_linking_report(context) -> None:
     _ = http_post(url=url, headers=headers, data=payload)
 
 
-def on_success_metadata_update_callback(context) -> None:
+def _post_metadata_update_step_complete(context, endpoint_key: str) -> None:
+    """Marks a metadata update step as Succeeded on the Gateway endpoint named by `endpoint_key`."""
     config, headers = gather_prerequisites()
-    endpoint = config.options.endpoints.metadata_update_step_complete
-    if not endpoint:
-        raise ValueError("Gateway endpoint 'metadata_update_step_complete' is not configured")
+    endpoint = getattr(config.options.endpoints, endpoint_key)
     url: str = config.options.base_url + endpoint
 
     payload = {
@@ -171,26 +170,26 @@ def on_success_metadata_update_callback(context) -> None:
         "DatasetId": context["params"]["id"],
     }
     _ = http_post(url=url, headers=headers, data=payload)
+
+
+def on_success_metadata_update_callback(context) -> None:
+    _post_metadata_update_step_complete(context, "metadata_update_step_complete")
 
 
 def on_success_packaging_metadata_update_callback(context) -> None:
-    config, headers = gather_prerequisites()
-    endpoint = config.options.endpoints.packaging_metadata_update_step_complete
-    if not endpoint:
-        raise ValueError("Gateway endpoint 'packaging_metadata_update_step_complete' is not configured")
-    url: str = config.options.base_url + endpoint
+    _post_metadata_update_step_complete(context, "packaging_metadata_update_step_complete")
 
-    payload = {
-        "WorkflowProcessStep": {
-            "Id": context["params"]["workflow_process_step_information"]["id"],
-            "ProcessId": context["params"]["workflow_process_step_information"]["process_id"],
-            "StepId": context["params"]["workflow_process_step_information"]["step_id"],
-            "WorkflowTaskInstanceDetails": json.dumps(build_callback_payload(context, "success")),
-            "Status": WorkflowProcessStepExecutionStatus.Succeeded.value
-        },
-        "DatasetId": context["params"]["id"],
-    }
-    _ = http_post(url=url, headers=headers, data=payload)
+
+def on_success_cdd_metadata_update_callback(context) -> None:
+    _post_metadata_update_step_complete(context, "cdd_metadata_update_step_complete")
+
+
+def on_success_recommendation_metadata_update_callback(context) -> None:
+    _post_metadata_update_step_complete(context, "recommendation_metadata_update_step_complete")
+
+
+def on_success_linking_metadata_update_callback(context) -> None:
+    _post_metadata_update_step_complete(context, "linking_metadata_update_step_complete")
 
 
 def on_success_packaging_callback(context) -> None:

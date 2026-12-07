@@ -8,8 +8,7 @@ class DatasetPackagingConfig:
         class EndpointsConfig:
             def __init__(self, data: dict):
                 self.add = data["add"]
-                # Optional so the packaging DAG keeps working where the key is not configured yet.
-                self.update = data.get("update")
+                self.update = data["update"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")

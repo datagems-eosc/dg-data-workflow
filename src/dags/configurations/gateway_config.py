@@ -14,9 +14,12 @@ class GatewayConfig:
                 self.recommendation_step_complete = data["recommendation_step_complete"]
                 self.cdd_ingestion_step_complete = data["cdd_ingestion_step_complete"]
                 self.dataset_linking_report_complete = data["dataset_linking_report_complete"]
-                # Optional so existing deployments keep working until the key is added to the variable.
-                self.metadata_update_step_complete = data.get("metadata_update_step_complete")
-                self.packaging_metadata_update_step_complete = data.get("packaging_metadata_update_step_complete")
+                self.metadata_update_step_complete = data["metadata_update_step_complete"]
+                self.packaging_metadata_update_step_complete = data["packaging_metadata_update_step_complete"]
+                self.cdd_metadata_update_step_complete = data["cdd_metadata_update_step_complete"]
+                self.recommendation_metadata_update_step_complete = data[
+                    "recommendation_metadata_update_step_complete"]
+                self.linking_metadata_update_step_complete = data["linking_metadata_update_step_complete"]
 
         def __init__(self, data: dict):
             self.base_url = data.get("base_url")
