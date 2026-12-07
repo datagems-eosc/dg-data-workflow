@@ -1,5 +1,7 @@
 from airflow.sdk import Param
 
+from configurations import DatasetRecommenderConfig
+
 DAG_ID = "DATASET_RECOMMENDATION_REGISTERING"
 
 DAG_PARAMS = {
@@ -8,3 +10,5 @@ DAG_PARAMS = {
 }
 
 DAG_TAGS = ["DatasetRecommendationRegistering", ]
+
+WAIT_FOR_COMPLETION_POKE_INTERVAL = DatasetRecommenderConfig().options.poke_interval
