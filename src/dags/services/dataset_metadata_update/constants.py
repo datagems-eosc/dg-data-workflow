@@ -17,6 +17,6 @@ DAG_PARAMS = {
     "workflow_process_step_information": Param(type="object"),
 }
 
-DAG_TAGS = ["DatasetMetadataUpdate", ]
+DAG_TAGS = ["DatasetDmmMetadataUpdate", ]
 
 DATASET_NODE_LABEL = "sc:Dataset"

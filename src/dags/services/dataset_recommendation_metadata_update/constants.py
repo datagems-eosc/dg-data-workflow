@@ -9,6 +9,6 @@ DAG_PARAMS = {
     "workflow_process_step_information": Param(type="object"),
 }
 
-DAG_TAGS = ["DatasetRecommendationRegistering", "DatasetMetadataUpdate", ]
+DAG_TAGS = ["DatasetRecommenderMetadataUpdate", ]
 
 WAIT_FOR_COMPLETION_POKE_INTERVAL = DatasetRecommenderConfig().options.poke_interval

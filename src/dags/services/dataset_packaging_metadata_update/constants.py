@@ -12,4 +12,4 @@ DAG_PARAMS = {
     "workflow_process_step_information": Param(type="object"),
 }
 
-DAG_TAGS = ["DatasetPackaging", "DatasetMetadataUpdate", ]
+DAG_TAGS = ["DatasetPackagingMetadataUpdate", ]

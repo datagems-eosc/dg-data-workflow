@@ -14,6 +14,6 @@ DAG_PARAMS = {
     "workflow_process_step_information": Param(type="object"),
 }
 
-DAG_TAGS = ["CDD_Ingest", "DatasetMetadataUpdate", ]
+DAG_TAGS = ["DatasetCddMetadataUpdate", ]
 
 WAIT_FOR_COMPLETION_POKE_INTERVAL = DatasetDiscoveryConfig().options.poke_interval

@@ -9,6 +9,6 @@ DAG_PARAMS = {
     "workflow_process_step_information": Param(type="object"),
 }
 
-DAG_TAGS = ["DatasetLinkingReport", "DatasetMetadataUpdate", ]
+DAG_TAGS = ["DatasetLinkingMetadataUpdate", ]
 
 WAIT_FOR_COMPLETION_POKE_INTERVAL = DatasetLinkingConfig().options.metadata_update_poke_interval
