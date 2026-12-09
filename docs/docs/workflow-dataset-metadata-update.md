@@ -41,4 +41,4 @@ This task compares the provided metadata with the stored values and applies only
 
 ## Completion
 
-When the update task succeeds, the workflow notifies the platform that the step is complete. This workflow isn't part of the onboarding chain; the platform starts it whenever a dataset's metadata is edited.
+When the update task succeeds, the workflow notifies the platform that the step is complete and passes back all of the metadata it received. This workflow isn't part of the onboarding chain; the platform starts it whenever a dataset's metadata is edited.

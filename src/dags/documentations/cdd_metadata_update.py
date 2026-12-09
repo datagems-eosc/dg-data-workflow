@@ -25,4 +25,6 @@ WAIT_FOR_COMPLETION_DOC = """
 
 If Cross-Dataset Discovery returned a job, polls its status until it completes, and fails if the job fails.
 Completes immediately when the update was done synchronously.
+On success, reports the step as complete to the platform together with every metadata parameter the run
+received.
 """

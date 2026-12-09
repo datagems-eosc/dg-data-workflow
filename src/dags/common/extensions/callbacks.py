@@ -154,7 +154,8 @@ def on_success_dataset_linking_report(context) -> None:
 
 
 def _post_metadata_update_step_complete(context, endpoint_key: str) -> None:
-    """Marks a metadata update step as Succeeded on the Gateway endpoint named by `endpoint_key`."""
+    """Marks a metadata update step as Succeeded on the Gateway endpoint named by `endpoint_key`, reporting back
+    every metadata param the run received."""
     config, headers = gather_prerequisites()
     endpoint = getattr(config.options.endpoints, endpoint_key)
     url: str = config.options.base_url + endpoint
@@ -168,6 +169,18 @@ def _post_metadata_update_step_complete(context, endpoint_key: str) -> None:
             "Status": WorkflowProcessStepExecutionStatus.Succeeded.value
         },
         "DatasetId": context["params"]["id"],
+        "Metadata": {
+            "Name": context["params"]["name"],
+            "Headline": context["params"]["headline"],
+            "Description": context["params"]["description"],
+            "Keywords": context["params"]["keywords"],
+            "License": context["params"]["license"],
+            "FieldsOfScience": context["params"]["fields_of_science"],
+            "Languages": context["params"]["languages"],
+            "Countries": context["params"]["countries"],
+            "CiteAs": context["params"]["cite_as"],
+            "Url": context["params"]["url"],
+        },
     }
     _ = http_post(url=url, headers=headers, data=payload)
 
