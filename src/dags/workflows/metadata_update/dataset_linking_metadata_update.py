@@ -24,7 +24,7 @@ def dataset_linking_metadata_update():
             url, headers = update_linking_builder(dataset_linking_auth_service.get_token(), context,
                                                   dataset_linking_config)
             log.info_payload("request url", url)
-            response = http_post(url=url, headers=headers)
+            response = http_get(url=url, headers=headers)
             log.info_payload("Server response", response, True)
 
     _ = update_linking()
