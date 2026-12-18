@@ -98,6 +98,7 @@ def update_data_model_management_builder(access_token: str, dag_context: Context
     converted_profile = json.loads(converted_profile_json)
     payload["ap"]["nodes"].extend(converted_profile["nodes"])
     payload["ap"]["edges"].extend(converted_profile["edges"])
+    AnalyticalPatternParser.drop_null_properties(payload)
     url: str = dmm_config.options.base_url + dmm_config.options.dataset.update
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {access_token}",
                "Connection": "keep-alive"}

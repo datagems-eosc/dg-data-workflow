@@ -4,6 +4,7 @@ from typing import Any
 from airflow.sdk import Context
 
 from configurations import StreamingIntervalProfilerConfig, DataModelManagementConfig
+from services.graphs import AnalyticalPatternParser
 
 
 def fetch_profile_builder(config: StreamingIntervalProfilerConfig, dag_context: Context, auth_token: str) -> tuple[
@@ -54,10 +55,6 @@ def upsert_moma_builder(config: DataModelManagementConfig, auth_token: str,
     )
     uploaded_by = (dataset_node or {}).get("properties", {}).get("uploadedBy")
     if uploaded_by and uploaded_by not in nodes_by_id:
-        payload["ap"]["nodes"].append({
-            "id": uploaded_by,
-            "labels": ["User"],
-            "properties": {}
-        })
+        payload["ap"]["nodes"].append(AnalyticalPatternParser.user_node_dict(uploaded_by))
 
     return url, headers, payload

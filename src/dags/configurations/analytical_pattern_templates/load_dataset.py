@@ -24,7 +24,7 @@ LOAD_DATASET_TEMPLATE = """
       "to": "{{ analytical_pattern_node_id }}"
     },
     {
-      "from": "{{ user_node_id }}",
+      "from": "{{ user_id }}",
       "labels": [
         "request"
       ],
@@ -55,6 +55,7 @@ LOAD_DATASET_TEMPLATE = """
         "name": "Load Operator",
         "command": "update",
         "publishedDate": "{{ published_date }}",
+        "software": {},
         "startTime": "{{ start_time }}",
         "step": 1
       }
@@ -74,7 +75,9 @@ LOAD_DATASET_TEMPLATE = """
       "labels": [
         "User"
       ],
-      "properties": {}
+      "properties": {
+        "userId": "{{ user_id }}"
+      }
     },
     {
       "id": "{{ task_node_id }}",

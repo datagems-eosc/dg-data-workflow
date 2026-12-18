@@ -5,6 +5,7 @@ from airflow.exceptions import AirflowFailException
 from airflow.sdk import Context
 
 from configurations import DataModelManagementConfig
+from services.graphs import AnalyticalPatternParser
 from services.dataset_metadata_update.constants import DATASET_NODE_LABEL
 
 # DAG param -> (dataset node property in Data Model Management, value mapper).
@@ -84,7 +85,7 @@ def update_dataset_builder(auth_token: str, dag_context: Context, config: DataMo
     node_ids = {str(node.get("id")) for node in analytical_pattern.get("nodes", [])}
     uploaded_by = dataset_node.get("properties", {}).get("uploadedBy")
     if uploaded_by and str(uploaded_by) not in node_ids:
-        analytical_pattern["nodes"].append({"id": uploaded_by, "labels": ["User"], "properties": {}})
+        analytical_pattern["nodes"].append(AnalyticalPatternParser.user_node_dict(uploaded_by))
 
     payload: dict[str, Any] = {"ap": analytical_pattern}
     return url, _headers(auth_token), payload, changes

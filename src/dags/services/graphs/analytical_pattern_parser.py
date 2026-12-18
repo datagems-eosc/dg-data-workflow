@@ -22,29 +22,60 @@ class AnalyticalPatternParser:
         template = Template(LOAD_DATASET_TEMPLATE)
         return ast.literal_eval(template.render(**values))
 
+    @staticmethod
+    def _user_node(user_id: str | None) -> AnalyticalPatternNode:
+        # Same shape as the register/load templates: the User node id is the user id, repeated as userId.
+        if not user_id:
+            return AnalyticalPatternNode(labels=["User"], properties={}, excluded_properties=[],
+                                         serialized_properties=[])
+        return AnalyticalPatternNode(labels=["User"], properties={"userId": str(user_id)}, id=str(user_id),
+                                     excluded_properties=[], serialized_properties=[])
+
+    @staticmethod
+    def user_node_dict(user_id: str) -> dict[str, Any]:
+        return AnalyticalPatternParser._user_node(user_id).to_dict()
+
+    @staticmethod
+    def drop_null_properties(analytical_pattern: dict[str, Any]) -> dict[str, Any]:
+        """Removes null-valued properties from every node and edge of an AP graph (the AP format allows no nulls).
+
+        Accepts either {"ap": {...}} or the bare {"nodes": [...], "edges": [...]} graph and edits it in place.
+        """
+
+        def strip(value: Any) -> Any:
+            if isinstance(value, dict):
+                return {k: strip(v) for k, v in value.items() if v is not None}
+            return value
+
+        graph = analytical_pattern.get("ap", analytical_pattern)
+        for item in [*graph.get("nodes", []), *graph.get("edges", [])]:
+            if isinstance(item.get("properties"), dict):
+                item["properties"] = strip(item["properties"])
+        return analytical_pattern
+
     def gen_update_dataset_streaming(self, dataset_id: str, date: datetime) -> dict[str, Any]:
         ap_node = AnalyticalPatternNode(labels=["Analytical_Pattern"], properties={
-            "Description": "Analytical Pattern to update a dataset",
-            "Name": "Update Dataset AP",
-            "Process": "update",
-            "PublishedDate": date.strftime("%d-%m-%Y"),
-            "StartTime": date.strftime("%H:%M:%S")
+            "description": "Analytical Pattern to update a dataset",
+            "name": "Update Dataset AP",
+            "process": "update",
+            "publishedDate": date.strftime("%Y-%m-%d"),
+            "startTime": date.strftime("%H:%M:%S")
         }, excluded_properties=[], serialized_properties=[])
         operator_node = AnalyticalPatternNode(labels=["DataModelManagement_Operator"], properties={
-            "Description": "An operator to update a dataset into DataGEMS",
-            "Name": "Update Operator",
+            "description": "An operator to update a dataset into DataGEMS",
+            "name": "Update Operator",
             "command": "update",
-            "PublishedDate": date.strftime("%d-%m-%Y"),
-            "Software": {},
-            "StartTime": date.strftime("%H:%M:%S"),
-            "Step": 1
+            "publishedDate": date.strftime("%Y-%m-%d"),
+            "software": {},
+            "startTime": date.strftime("%H:%M:%S"),
+            "step": 1
         }, excluded_properties=[], serialized_properties=[])
         user_node = AnalyticalPatternNode(labels=["User"], properties={
-            "UserId": "Airflow Scheduled Task"
+            "userId": "Airflow Scheduled Task"
         }, excluded_properties=[], serialized_properties=[])
         task_node = AnalyticalPatternNode(labels=["Task"], properties={
-            "Description": "Task to update a dataset",
-            "Name": "Dataset Updating Task"
+            "description": "Task to update a dataset",
+            "name": "Dataset Updating Task"
         }, excluded_properties=[], serialized_properties=[])
         dataset_node = AnalyticalPatternNode(labels=["sc:Dataset"], properties={},
                                              id=uuid.UUID(dataset_id),
@@ -60,27 +91,25 @@ class AnalyticalPatternParser:
 
     def gen_update_dataset(self, values: DatasetResponse, date: datetime) -> dict[str, Any]:
         ap_node = AnalyticalPatternNode(labels=["Analytical_Pattern"], properties={
-            "Description": "Analytical Pattern to update a dataset",
-            "Name": "Update Dataset AP",
-            "Process": "update",
-            "PublishedDate": date.strftime("%d-%m-%Y"),
-            "StartTime": date.strftime("%H:%M:%S")
+            "description": "Analytical Pattern to update a dataset",
+            "name": "Update Dataset AP",
+            "process": "update",
+            "publishedDate": date.strftime("%Y-%m-%d"),
+            "startTime": date.strftime("%H:%M:%S")
         }, excluded_properties=[], serialized_properties=[])
         operator_node = AnalyticalPatternNode(labels=["DataModelManagement_Operator"], properties={
-            "Description": "An operator to update a dataset into DataGEMS",
-            "Name": "Update Operator",
+            "description": "An operator to update a dataset into DataGEMS",
+            "name": "Update Operator",
             "command": "update",
-            "PublishedDate": date.strftime("%d-%m-%Y"),
-            "Software": {},
-            "StartTime": date.strftime("%H:%M:%S"),
-            "Step": 1
+            "publishedDate": date.strftime("%Y-%m-%d"),
+            "software": {},
+            "startTime": date.strftime("%H:%M:%S"),
+            "step": 1
         }, excluded_properties=[], serialized_properties=[])
-        user_node = AnalyticalPatternNode(labels=["User"], properties={
-            "UserId": getattr(values, "uploadedBy", "")
-        }, excluded_properties=[], serialized_properties=[])
+        user_node = self._user_node(getattr(values, "uploadedBy", None))
         task_node = AnalyticalPatternNode(labels=["Task"], properties={
-            "Description": "Task to update a dataset",
-            "Name": "Dataset Updating Task"
+            "description": "Task to update a dataset",
+            "name": "Dataset Updating Task"
         }, excluded_properties=[], serialized_properties=[])
         dataset_node = AnalyticalPatternNode(labels=[values.type], properties={},
                                              id=uuid.UUID(values.id),

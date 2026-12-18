@@ -24,7 +24,7 @@ REGISTER_DATASET_TEMPLATE = """
       "to": "{{ analytical_pattern_node_id }}"
     },
     {
-      "from": "{{ user_node_id }}",
+      "from": "{{ user_id }}",
       "labels": [
         "request"
       ],
@@ -55,6 +55,7 @@ REGISTER_DATASET_TEMPLATE = """
         "name": "Register Operator",
         "command": "create",
         "publishedDate": "{{ published_date }}",
+        "software": {},
         "startTime": "{{ start_time }}",
         "step": 1
       }
@@ -117,8 +118,10 @@ REGISTER_DATASET_TEMPLATE = """
       "id": "{{ user_id }}",
       "labels": [
         "User"
-      ]
-      ,"properties": {}
+      ],
+      "properties": {
+        "userId": "{{ user_id }}"
+      }
     },
     {
       "id": "{{ task_node_id }}",
