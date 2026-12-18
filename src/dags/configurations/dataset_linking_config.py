@@ -18,7 +18,6 @@ class DatasetLinkingConfig:
             self.scope = data.get("scope")
             self.report_poke_interval = data.get("report_poke_interval")
             self.refine_poke_interval = data.get("refine_poke_interval")
-            self.metadata_update_poke_interval = data.get("metadata_update_poke_interval", self.report_poke_interval)
             self.endpoints = self.EndpointsConfig(data.get("endpoints"))
 
     def __init__(self):

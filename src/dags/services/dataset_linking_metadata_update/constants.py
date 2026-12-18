@@ -1,7 +1,5 @@
 from airflow.sdk import Param
 
-from configurations import DatasetLinkingConfig
-
 DAG_ID = "DATASET_LINKING_METADATA_UPDATE"
 
 DAG_PARAMS = {
@@ -20,5 +18,3 @@ DAG_PARAMS = {
 }
 
 DAG_TAGS = ["DatasetLinkingMetadataUpdate", ]
-
-WAIT_FOR_COMPLETION_POKE_INTERVAL = DatasetLinkingConfig().options.metadata_update_poke_interval

@@ -13,8 +13,3 @@ def update_linking_builder(auth_token: str, dag_context: Context, config: Datase
     url: str = config.options.base_url + endpoint.format(id=dag_context["params"]["id"])
     return url, _headers(auth_token)
 
-
-def wait_for_completion_builder(auth_token: str, config: DatasetLinkingConfig, job_id: str) -> tuple[
-    str, dict[str, str]]:
-    url: str = config.options.base_url + config.options.endpoints.job_status.format(id=job_id)
-    return url, _headers(auth_token)
