@@ -3,7 +3,7 @@ from airflow.sdk import dag, task
 from authorization.dataset_linking_auth import DatasetLinkingAuthService
 from common.extensions.callbacks import on_execute_callback, on_retry_callback, on_skipped_callback, \
     on_failure_callback, on_success_linking_metadata_update_callback
-from common.extensions.http_requests import http_post
+from common.extensions.http_requests import http_get
 from common.extensions.xcom_logging import xcom_task_logging
 from configurations import DatasetLinkingConfig
 from documentations.dataset_linking_metadata_update import DAG_DISPLAY_NAME, UPDATE_LINKING_ID, UPDATE_LINKING_DOC
