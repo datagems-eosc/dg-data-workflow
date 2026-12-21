@@ -42,19 +42,30 @@ def find_dataset_node(analytical_pattern: dict[str, Any], dataset_id: str) -> di
     return next((n for n in nodes if DATASET_NODE_LABEL in n.get("labels", [])), None)
 
 
-def apply_metadata_changes(dataset_node: dict[str, Any], params: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Merges the provided params into the dataset node properties in place.
+def _is_empty(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return value.strip() == ""
+    if isinstance(value, (list, tuple, dict)):
+        return len(value) == 0
+    return False
 
-    A param that is None is left untouched. A param whose mapped value is None (e.g. an empty countries list)
-    removes the property. Returns the changes as {property: {"old": ..., "new": ...}}.
+
+def apply_metadata_changes(dataset_node: dict[str, Any], params: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Sets the dataset node properties in place to the metadata carried by the params.
+
+    The Gateway sends the full metadata on every run, so each param is the new value of its property: a param
+    that is null or empty ("" or []) clears the value and removes the property.
+    Returns the changes as {property: {"old": ..., "new": ...}}.
     """
     properties: dict[str, Any] = dataset_node.setdefault("properties", {})
     changes: dict[str, dict[str, Any]] = {}
     for param_name, (property_name, mapper) in METADATA_PROPERTY_MAP.items():
         raw_value = params.get(param_name)
-        if raw_value is None:
-            continue
-        new_value = mapper(raw_value)
+        new_value = None if _is_empty(raw_value) else mapper(raw_value)
+        if _is_empty(new_value):
+            new_value = None
         old_value = properties.get(property_name)
         if new_value is None:
             if property_name in properties:

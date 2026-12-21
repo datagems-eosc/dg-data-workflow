@@ -4,7 +4,7 @@ The Dataset Metadata Update Workflow (`DATASET_METADATA_UPDATE`) applies changes
 
 ## Input
 
-Only the metadata parameters that are provided are applied. A parameter that isn't set keeps its current value.
+The metadata parameters describe the dataset's complete descriptive metadata as it should be after the update. A parameter that is left empty clears the current value.
 
 | Parameter | Type | Mandatory | Description |
 | --------- | ---- | --------- | ----------- |
@@ -37,7 +37,7 @@ This task retrieves the dataset's current representation from the Data Model Man
 
 #### Update Dataset Metadata
 
-This task compares the provided metadata with the stored values and applies only the ones that differ to the dataset's properties. The updated representation is then sent back to Data Model Management. If nothing has changed, no update is sent and the task completes successfully.
+This task compares the provided metadata with the stored values and applies only the ones that differ to the dataset's properties. Clearing a value that is currently set counts as a change. The updated representation is then sent back to Data Model Management. If nothing has changed, no update is sent and the task completes successfully.
 
 ## Completion
 
