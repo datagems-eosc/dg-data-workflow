@@ -56,7 +56,8 @@ def apply_metadata_changes(dataset_node: dict[str, Any], params: dict[str, Any])
     """Sets the dataset node properties in place to the metadata carried by the params.
 
     The Gateway sends the full metadata on every run, so each param is the new value of its property: a param
-    that is null or empty ("" or []) clears the value and removes the property.
+    that is null or empty ("" or []) clears the value. Every mapped property is written, with None for a cleared
+    one, because Data Model Management leaves a property that is missing from the update unchanged.
     Returns the changes as {property: {"old": ..., "new": ...}}.
     """
     properties: dict[str, Any] = dataset_node.setdefault("properties", {})
@@ -67,12 +68,8 @@ def apply_metadata_changes(dataset_node: dict[str, Any], params: dict[str, Any])
         if _is_empty(new_value):
             new_value = None
         old_value = properties.get(property_name)
-        if new_value is None:
-            if property_name in properties:
-                properties.pop(property_name)
-                changes[property_name] = {"old": old_value, "new": None}
-        elif old_value != new_value:
-            properties[property_name] = new_value
+        properties[property_name] = new_value
+        if old_value != new_value:
             changes[property_name] = {"old": old_value, "new": new_value}
     return changes
 
